@@ -70,6 +70,21 @@ python3 -I scripts/slim-europeana.py export.json data/collection-2024904.js
 The script removes the API key and request metadata that Record API exports contain, and keeps
 only the parts of each record the dashboard reads (7.4 MB → 340 KB for the sample).
 
+### Downloading a whole collection
+
+```
+pip install requests
+export EUROPEANA_API_KEY=your-key
+python3 scripts/download-europeana.py
+```
+
+This saves every record of dataset 2024904 (TopFoto, about 76,000) in one file,
+`collection_2024904_ALL_RECORDS.json`, slimmed and without the API key. Use `--max 1000` for fewer
+records, `--filter "proxy_dcterms_isPartOf:WEAVE"` for part of the collection, `--collection` for
+another dataset and `--raw` for full records (several GB for TopFoto). If it stops, run the same
+command again to continue. For the dashboard's **Upload collection**, a subset loads much faster
+than the whole collection.
+
 ## How the taxonomy is applied
 
 `data/taxonomy.js` is generated from the spreadsheet (see below). The engine is `js/analysis.js`.
@@ -194,6 +209,7 @@ npm run sample    # regenerate data/sample-data.js
 | `js/v3-adapter.js` | Engine output → the dashboard's records and term clusters |
 | `data/collection-2024904.js` | Bundled sample collection (slimmed Record API export) |
 | `scripts/slim-europeana.py` | Record API export → bundled sample, without the API key |
+| `scripts/download-europeana.py` | Whole Europeana collection → one JSON file |
 | `data/taxonomy.js` | Generated from the taxonomy spreadsheet |
 | `data/vocabulary.js` | Word lists taken from the taxonomy |
 | `data/debias-vocabulary.js` | Contested terms from the DE-BIAS vocabulary |
