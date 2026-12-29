@@ -8,7 +8,7 @@ uncertain or absent.
 The page has no build step and no dependencies. Open `index.html` in a browser, or run
 `npm start` and go to <http://localhost:8000>.
 
-It opens on a sample of **100 real Europeana records** (TopFoto, dataset 2024904, from the Record
+It opens on a sample of **200 real Europeana records** (TopFoto, dataset 2024904, from the Record
 API). **Upload collection** (top right) loads your own file, which is processed in the browser:
 
 - a JSON export of Europeana **Record API** responses (an array of `/record/v2/{id}.json`
@@ -68,7 +68,7 @@ python3 -I scripts/slim-europeana.py export.json data/collection-2024904.js
 ```
 
 The script removes the API key and request metadata that Record API exports contain, and keeps
-only the parts of each record the dashboard reads (7.4 MB → 340 KB for the sample).
+only the parts of each record the dashboard reads.
 
 ### Downloading a whole collection
 

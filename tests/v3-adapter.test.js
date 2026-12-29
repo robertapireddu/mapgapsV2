@@ -95,11 +95,11 @@ test('uploaded text is escaped', () => {
 });
 
 test('the bundled collection sample loads without an API key', () => {
-  assert.equal(COLLECTION.length, 100);
+  assert.equal(COLLECTION.length, 200);
   assert.ok(!JSON.stringify(COLLECTION).includes('apikey'));
   const { records, clusters, provider } = run(COLLECTION);
   assert.equal(provider, 'TopFoto');
-  assert.equal(records.filter((r) => !r.fields.dcTitle.missing).length, 100, 'every record has a title');
+  assert.equal(records.filter((r) => !r.fields.dcTitle.missing).length, 200, 'every record has a title');
   assert.ok(clusters['vocab:roma-gypsy-grt'].terms.length >= 4);
   assert.ok(!records.some((r) => r.fields.dcType.flags.some((f) => /vague/i.test(f.note))), 'dcType is not checked for vague text');
 });
